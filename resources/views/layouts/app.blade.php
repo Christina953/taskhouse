@@ -29,9 +29,14 @@
 
     <main class="max-w-5xl mx-auto px-4 py-8">
         @if (session('success'))
-            <div class="mb-6 px-4 py-3 rounded bg-green-100 border border-green-400 text-green-900">
+            <div id="flash-success" class="mb-6 px-4 py-3 rounded bg-green-100 border border-green-400 text-green-900">
                 {{ session('success') }}
             </div>
+            <script>
+                setTimeout(function () {
+                    document.getElementById('flash-success')?.remove();
+                }, 4000);
+            </script>
         @endif
         @if (session('error'))
             <div class="mb-6 px-4 py-3 rounded bg-red-100 border border-red-400 text-red-900">

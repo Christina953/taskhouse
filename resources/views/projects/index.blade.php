@@ -16,10 +16,11 @@
             <table class="w-full table-fixed min-w-[640px]">
                 <thead class="bg-gray-200 text-left">
                     <tr>
-                        <th class="px-4 py-3 w-1/3">Objekt</th>
+                        <th class="px-4 py-3 w-1/4">Objekt</th>
                         <th class="px-4 py-3 w-1/5">Tellija</th>
                         <th class="px-4 py-3 w-1/4">Algus</th>
                         <th class="px-4 py-3 text-right">Eelarve</th>
+                        <th class="px-4 py-3 w-24"></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -29,10 +30,13 @@
                             <td class="px-4 py-3">{{ $project->client_name }}</td>
                             <td class="px-4 py-3">{{ $project->start_date?->format('d.m.Y') ?? '–' }}</td>
                             <td class="px-4 py-3 text-right">{{ number_format($project->budget, 2, ',', ' ') }} €</td>
+                            <td class="px-4 py-3 text-right">
+                                <a href="{{ route('projects.edit', $project) }}" class="underline">Muuda</a>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="px-4 py-3 text-gray-600">Käimasolevaid objekte pole.</td>
+                            <td colspan="5" class="px-4 py-3 text-gray-600">Käimasolevaid objekte pole.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -47,10 +51,11 @@
             <table class="w-full table-fixed min-w-[640px]">
                 <thead class="bg-gray-200 text-left">
                     <tr>
-                        <th class="px-4 py-3 w-1/3">Objekt</th>
+                        <th class="px-4 py-3 w-1/4">Objekt</th>
                         <th class="px-4 py-3 w-1/5">Tellija</th>
                         <th class="px-4 py-3 w-1/4">Periood</th>
                         <th class="px-4 py-3 text-right">Eelarve</th>
+                        <th class="px-4 py-3 w-24"></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -61,10 +66,13 @@
                             <td class="px-4 py-3">{{ $project->start_date?->format('d.m.Y') ?? '–' }} –
                                 {{ $project->end_date?->format('d.m.Y') ?? '–' }}</td>
                             <td class="px-4 py-3 text-right">{{ number_format($project->budget, 2, ',', ' ') }} €</td>
+                            <td class="px-4 py-3 text-right">
+                                <a href="{{ route('projects.edit', $project) }}" class="underline">Muuda</a>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="px-4 py-3 text-gray-600">Lõpetatud objekte pole.</td>
+                            <td colspan="5" class="px-4 py-3 text-gray-600">Lõpetatud objekte pole.</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
-        public function index()
+    public function index()
     {
         $activeProjects = Project::where('status', 'active')
             ->orderByDesc('start_date')
@@ -34,13 +34,65 @@ class ProjectController extends Controller
             'budget' => str_replace([' ', ','], ['', '.'], $request->input('budget')),
         ]);
 
-        $validated = $request->validate([
+        $validated = $request->validate($this->rules(), $this->messages());
+
+        Project::create($validated);
+
+        return redirect()->route('projects.index')->with('success', 'Objekt lisatud.');
+    }
+
+    public function edit(Project $project)
+    {
+        return view('projects.edit', ['project' => $project]);
+    }
+
+    public function update(Request $request, Project $project)
+    {
+        $request->merge([
+            'budget' => str_replace([' ', ','], ['', '.'], $request->input('budget')),
+        ]);
+        $rules = $this->rules();
+
+        if ($project->status === 'finished') {
+            $rules['end_date'] = 'required|date|before_or_equal:today';
+
+            if ($request->filled('start_date')) {
+                $rules['end_date'] .= '|after_or_equal:start_date';
+            }
+        }
+
+        $validated = $request->validate($rules, $this->messages());
+        $project->update($validated);
+
+        return redirect()->route('projects.index')->with('success', 'Objekti andmed muudetud.');
+    }
+
+    public function finish(Project $project)
+    {
+        if ($project->start_date && $project->start_date->isFuture()) {
+            return redirect()->route('projects.edit', $project)
+                ->with('error', 'Objekti ei saa lõpetada enne selle alguse kuupäeva (' . $project->start_date->format('d.m.Y') . ').');
+        }
+
+        $project->update(['status' => 'finished', 'end_date' => now()]);
+
+        return redirect()->route('projects.index')->with('success', 'Objekt lõpetatud.');
+    }
+
+    private function rules(): array
+    {
+        return [
             'name' => 'required|string|max:255',
             'client_name' => 'required|string|max:255',
             'description' => 'nullable|string',
             'budget' => 'required|numeric|min:0|max:99999999.99',
             'start_date' => 'nullable|date',
-        ], [
+        ];
+    }
+
+    private function messages(): array
+    {
+        return [
             'name.required' => 'Sisesta objekti nimetus.',
             'name.max' => 'Nimetus on liiga pikk.',
             'client_name.required' => 'Sisesta tellija nimi.',
@@ -50,10 +102,9 @@ class ProjectController extends Controller
             'budget.min' => 'Maksumus ei saa olla negatiivne.',
             'budget.max' => 'Maksumus on liiga suur.',
             'start_date.date' => 'Alguse kuupäev ei ole korrektne.',
-        ]);
-
-        Project::create($validated);
-
-        return redirect()->route('projects.index')->with('success', 'Objekt lisatud.');
+            'end_date.required' => 'Sisesta lõpetamise kuupäev.',
+            'end_date.before_or_equal' => 'Lõpetamise kuupäev ei saa olla tulevikus.',
+            'end_date.after_or_equal' => 'Lõpetamise kuupäev ei saa olla enne alguse kuupäeva.',
+        ];
     }
 }
