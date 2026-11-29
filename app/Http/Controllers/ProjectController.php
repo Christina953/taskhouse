@@ -7,9 +7,20 @@ use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
-    public function index()
+        public function index()
     {
-        return view('projects.index');
+        $activeProjects = Project::where('status', 'active')
+            ->orderByDesc('start_date')
+            ->get();
+
+        $finishedProjects = Project::where('status', 'finished')
+            ->orderByDesc('end_date')
+            ->get();
+
+        return view('projects.index', [
+            'activeProjects' => $activeProjects,
+            'finishedProjects' => $finishedProjects,
+        ]);
     }
 
     public function create()
