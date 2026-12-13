@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\Worker;
 use Illuminate\Http\Request;
 
 class ProjectController extends Controller
@@ -32,7 +33,10 @@ class ProjectController extends Controller
     {
         $project->load(['workEntries.worker', 'expenses']);
 
-        return view('projects.show', ['project' => $project]);
+        return view('projects.show', [
+            'project' => $project,
+            'workers' => Worker::orderBy('name')->get(),
+        ]);
     }
 
     public function store(Request $request)
@@ -71,7 +75,7 @@ class ProjectController extends Controller
         $validated = $request->validate($rules, $this->messages());
         $project->update($validated);
 
-        return redirect()->route('projects.index')->with('success', 'Objekti andmed muudetud.');
+        return redirect()->route('projects.show', $project)->with('success', 'Objekti andmed muudetud.');
     }
 
     public function finish(Project $project)

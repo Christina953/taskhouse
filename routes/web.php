@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\WorkerController;
+use App\Http\Controllers\WorkEntryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProjectController::class, 'index'])->name('projects.index');
@@ -12,6 +13,7 @@ Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])->name
 Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
 Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
 Route::patch('/projects/{project}/finish', [ProjectController::class, 'finish'])->name('projects.finish');
+Route::post('/projects/{project}/work-entries', [WorkEntryController::class, 'store'])->name('work-entries.store');
 
 
 Route::get('/workers', [WorkerController::class, 'index'])->name('workers.index');
