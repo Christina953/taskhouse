@@ -79,6 +79,13 @@ class ProjectController extends Controller
         return redirect()->route('projects.index')->with('success', 'Objekt lõpetatud.');
     }
 
+    public function destroy(Project $project)
+    {
+        $project->delete();
+
+        return redirect()->route('projects.index')->with('success', 'Objekt kustutatud.');
+    }
+
     private function rules(): array
     {
         return [
