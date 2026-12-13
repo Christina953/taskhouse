@@ -28,6 +28,13 @@ class ProjectController extends Controller
         return view('projects.create');
     }
 
+    public function show(Project $project)
+    {
+        $project->load(['workEntries.worker', 'expenses']);
+
+        return view('projects.show', ['project' => $project]);
+    }
+
     public function store(Request $request)
     {
         $request->merge([

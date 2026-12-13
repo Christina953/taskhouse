@@ -26,7 +26,9 @@
                 <tbody>
                     @forelse ($activeProjects as $project)
                         <tr class="border-t border-gray-200">
-                            <td class="px-4 py-3 font-semibold">{{ $project->name }}</td>
+                            <td class="px-4 py-3 font-semibold">
+                                <a href="{{ route('projects.show', $project) }}" class="underline">{{ $project->name }}</a>
+                            </td>
                             <td class="px-4 py-3">{{ $project->client_name }}</td>
                             <td class="px-4 py-3">{{ $project->start_date?->format('d.m.Y') ?? '–' }}</td>
                             <td class="px-4 py-3 text-right">{{ number_format($project->budget, 2, ',', ' ') }} €</td>
@@ -61,7 +63,9 @@
                 <tbody>
                     @forelse ($finishedProjects as $project)
                         <tr class="border-t border-gray-200">
-                            <td class="px-4 py-3 font-semibold">{{ $project->name }}</td>
+                            <td class="px-4 py-3 font-semibold">
+                                <a href="{{ route('projects.show', $project) }}" class="underline">{{ $project->name }}</a>
+                            </td>
                             <td class="px-4 py-3">{{ $project->client_name }}</td>
                             <td class="px-4 py-3">{{ $project->start_date?->format('d.m.Y') ?? '–' }} –
                                 {{ $project->end_date?->format('d.m.Y') ?? '–' }}</td>
