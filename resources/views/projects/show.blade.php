@@ -94,12 +94,17 @@
                             <td class="px-4 py-3 text-right">{{ number_format($entry->hours, 2, ',', ' ') }}</td>
                             <td class="px-4 py-3 text-right">{{ number_format($entry->cost(), 2, ',', ' ') }} €</td>
                             <td class="px-4 py-3 text-right">
-                                <form method="POST" action="{{ route('work-entries.destroy', $entry) }}"
-                                    onsubmit="return confirm('Kas kustutada see töö?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-700 hover:text-red-900 underline text-sm">Kustuta</button>
-                                </form>
+                                <div class="flex justify-end items-center gap-3">
+                                    <a href="{{ route('work-entries.edit', $entry) }}" class="underline text-sm">Muuda</a>
+
+                                    <form method="POST" action="{{ route('work-entries.destroy', $entry) }}"
+                                        onsubmit="return confirm('Kas kustutada see töö?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                            class="text-red-700 hover:text-red-900 underline text-sm">Kustuta</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -153,7 +158,8 @@
                     class="border border-gray-400 rounded px-3 py-2">
             </div>
 
-            <button type="submit" class="mt-7 px-6 py-2 rounded bg-gray-900 hover:bg-gray-700 text-white font-semibold">Lisa töö</button>
+            <button type="submit"
+                class="mt-7 px-6 py-2 rounded bg-gray-900 hover:bg-gray-700 text-white font-semibold">Lisa töö</button>
         </form>
     </section>
 
@@ -217,7 +223,8 @@
                 @enderror
             </div>
 
-            <button type="submit" class="mt-7 px-6 py-2 rounded bg-gray-900 hover:bg-gray-700 text-white font-semibold">Lisa kulu</button>
+            <button type="submit"
+                class="mt-7 px-6 py-2 rounded bg-gray-900 hover:bg-gray-700 text-white font-semibold">Lisa kulu</button>
         </form>
     </section>
 @endsection
