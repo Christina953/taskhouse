@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\WorkEntry;
 use App\Models\Worker;
 use Illuminate\Http\Request;
 
@@ -37,5 +38,13 @@ class WorkEntryController extends Controller
         ]);
 
         return redirect()->route('projects.show', $project)->with('success', 'Tehtud töö lisatud.');
+    }
+
+    public function destroy(WorkEntry $workEntry)
+    {
+        $project = $workEntry->project;
+        $workEntry->delete();
+
+        return redirect()->route('projects.show', $project)->with('success', 'Töö kustutatud.');
     }
 }
