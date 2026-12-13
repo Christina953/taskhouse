@@ -21,6 +21,48 @@
             class="px-4 py-2 rounded border border-gray-900 font-semibold hover:bg-gray-200">Muuda objekti andmeid</a>
     </div>
 
+    @php $percent = $project->usedPercent(); @endphp
+
+    <section class="mb-8 bg-white border border-gray-300 rounded p-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div>
+                <p class="text-sm text-gray-600">Eelarve</p>
+                <p class="text-lg font-semibold">
+                    @if ($project->budget <= 0)
+                        Puudub
+                    @else
+                        {{ number_format($project->budget, 2, ',', ' ') }} €
+                    @endif
+                </p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-600">Kulunud kokku</p>
+                <p class="text-lg font-semibold">{{ number_format($project->totalCost(), 2, ',', ' ') }} €</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-600">Jääk</p>
+                <p
+                    class="text-lg font-semibold {{ $project->budget > 0 && $project->remaining() < 0 ? 'text-red-700' : '' }}">
+                    @if ($project->budget <= 0)
+                        —
+                    @else
+                        {{ number_format($project->remaining(), 2, ',', ' ') }} €
+                    @endif
+                </p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-600">Kasutatud</p>
+                <p class="text-lg font-semibold">
+                    @if ($project->usedPercent() === null)
+                        —
+                    @else
+                        {{ number_format($project->usedPercent(), 0) }}%
+                    @endif
+                </p>
+            </div>
+        </div>
+    </section>
+
     {{-- Tehtud tööd --}}
     <section class="flex flex-col gap-3">
         <h2 class="text-xl font-bold">Tehtud tööd</h2>
@@ -128,15 +170,15 @@
                 </tbody>
             </table>
         </div>
-                <form method="POST" action="{{ route('expenses.store', $project) }}"
-              class="bg-white border border-gray-300 rounded p-4 flex flex-wrap items-start gap-4">
+        <form method="POST" action="{{ route('expenses.store', $project) }}"
+            class="bg-white border border-gray-300 rounded p-4 flex flex-wrap items-start gap-4">
             @csrf
 
             <div class="flex flex-col gap-1">
                 <label for="expense_date" class="font-semibold">Kuupäev</label>
                 <input type="date" id="expense_date" name="expense_date"
-                       value="{{ old('expense_date', now()->format('Y-m-d')) }}"
-                       class="border border-gray-400 rounded px-3 py-2">
+                    value="{{ old('expense_date', now()->format('Y-m-d')) }}"
+                    class="border border-gray-400 rounded px-3 py-2">
                 @error('expense_date')
                     <p class="text-red-700 text-sm">{{ $message }}</p>
                 @enderror
@@ -145,7 +187,7 @@
             <div class="flex flex-col gap-1 grow">
                 <label for="expense_description" class="font-semibold">Kulurida</label>
                 <input type="text" id="expense_description" name="expense_description"
-                       value="{{ old('expense_description') }}" class="border border-gray-400 rounded px-3 py-2">
+                    value="{{ old('expense_description') }}" class="border border-gray-400 rounded px-3 py-2">
                 @error('expense_description')
                     <p class="text-red-700 text-sm">{{ $message }}</p>
                 @enderror
@@ -154,7 +196,7 @@
             <div class="flex flex-col gap-1">
                 <label for="amount" class="font-semibold">Summa (€)</label>
                 <input type="text" inputmode="decimal" id="amount" name="amount" value="{{ old('amount') }}"
-                       class="border border-gray-400 rounded px-3 py-2 w-32">
+                    class="border border-gray-400 rounded px-3 py-2 w-32">
                 @error('amount')
                     <p class="text-red-700 text-sm">{{ $message }}</p>
                 @enderror

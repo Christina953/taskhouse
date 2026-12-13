@@ -34,4 +34,33 @@ class Project extends Model
     {
         return $this->hasMany(Expense::class);
     }
+
+    public function laborCost(): float
+    {
+        return $this->workEntries->sum(fn($entry) => $entry->cost());
+    }
+
+    public function expensesTotal(): float
+    {
+        return $this->expenses->sum('amount');
+    }
+
+    public function totalCost(): float
+    {
+        return $this->laborCost() + $this->expensesTotal();
+    }
+
+    public function remaining(): float
+    {
+        return $this->budget - $this->totalCost();
+    }
+
+    public function usedPercent(): ?float
+    {
+        if ($this->budget <= 0) {
+            return null;
+        }
+
+        return $this->totalCost() / $this->budget * 100;
+    }
 }
