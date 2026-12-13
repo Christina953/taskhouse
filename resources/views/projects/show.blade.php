@@ -61,6 +61,12 @@
                 </p>
             </div>
         </div>
+        @if ($project->budget > 0)
+            <div class="mt-4 h-3 bg-gray-200 rounded">
+                <div class="h-3 rounded {{ $project->usedPercent() > 100 ? 'bg-red-600' : 'bg-gray-900' }}"
+                    style="width: {{ min(100, $project->usedPercent()) }}%"></div>
+            </div>
+        @endif
     </section>
 
     {{-- Tehtud tööd --}}
