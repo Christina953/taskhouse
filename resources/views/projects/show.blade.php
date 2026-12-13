@@ -17,7 +17,8 @@
                 <p class="text-gray-600">{{ $project->description }}</p>
             @endif
         </div>
-        <a href="{{ route('projects.edit', $project) }}" class="px-4 py-2 rounded border border-gray-900 font-semibold hover:bg-gray-200">Muuda objekti andmeid</a>
+        <a href="{{ route('projects.edit', $project) }}"
+            class="px-4 py-2 rounded border border-gray-900 font-semibold hover:bg-gray-200">Muuda objekti andmeid</a>
     </div>
 
     {{-- Tehtud tööd --}}
@@ -52,14 +53,14 @@
                 </tbody>
             </table>
         </div>
-                <form method="POST" action="{{ route('work-entries.store', $project) }}"
-              class="bg-white border border-gray-300 rounded p-4 flex flex-wrap items-start gap-4">
+        <form method="POST" action="{{ route('work-entries.store', $project) }}"
+            class="bg-white border border-gray-300 rounded p-4 flex flex-wrap items-start gap-4">
             @csrf
 
             <div class="flex flex-col gap-1">
                 <label for="date" class="font-semibold">Kuupäev</label>
                 <input type="date" id="date" name="date" value="{{ old('date', now()->format('Y-m-d')) }}"
-                       class="border border-gray-400 rounded px-3 py-2">
+                    class="border border-gray-400 rounded px-3 py-2">
                 @error('date')
                     <p class="text-red-700 text-sm">{{ $message }}</p>
                 @enderror
@@ -82,16 +83,17 @@
             <div class="flex flex-col gap-1">
                 <label for="hours" class="font-semibold">Tunnid</label>
                 <input type="text" inputmode="decimal" id="hours" name="hours" value="{{ old('hours') }}"
-                       class="border border-gray-400 rounded px-3 py-2 w-24">
+                    class="border border-gray-400 rounded px-3 py-2 w-24">
                 @error('hours')
                     <p class="text-red-700 text-sm">{{ $message }}</p>
                 @enderror
             </div>
 
             <div class="flex flex-col gap-1 grow">
-                <label for="description" class="font-semibold">Kirjeldus <span class="font-normal text-gray-600">(valikuline)</span></label>
+                <label for="description" class="font-semibold">Kirjeldus <span
+                        class="font-normal text-gray-600">(valikuline)</span></label>
                 <input type="text" id="description" name="description" value="{{ old('description') }}"
-                       class="border border-gray-400 rounded px-3 py-2">
+                    class="border border-gray-400 rounded px-3 py-2">
             </div>
 
             <button type="submit" class="mt-7 px-6 py-2 rounded bg-gray-900 text-white font-semibold">Lisa töö</button>
@@ -100,7 +102,7 @@
 
     {{-- Kulud --}}
     <section class="flex flex-col gap-3 mt-8">
-        <h2 class="text-xl font-bold">Kulud (materjalid ja teenused)</h2>
+        <h2 class="text-xl font-bold">Muud kulud (materjalid ja teenused)</h2>
 
         <div class="bg-white border border-gray-300 rounded overflow-x-auto">
             <table class="w-full min-w-[480px]">
@@ -126,5 +128,39 @@
                 </tbody>
             </table>
         </div>
+                <form method="POST" action="{{ route('expenses.store', $project) }}"
+              class="bg-white border border-gray-300 rounded p-4 flex flex-wrap items-start gap-4">
+            @csrf
+
+            <div class="flex flex-col gap-1">
+                <label for="expense_date" class="font-semibold">Kuupäev</label>
+                <input type="date" id="expense_date" name="expense_date"
+                       value="{{ old('expense_date', now()->format('Y-m-d')) }}"
+                       class="border border-gray-400 rounded px-3 py-2">
+                @error('expense_date')
+                    <p class="text-red-700 text-sm">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="flex flex-col gap-1 grow">
+                <label for="expense_description" class="font-semibold">Kulurida</label>
+                <input type="text" id="expense_description" name="expense_description"
+                       value="{{ old('expense_description') }}" class="border border-gray-400 rounded px-3 py-2">
+                @error('expense_description')
+                    <p class="text-red-700 text-sm">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="flex flex-col gap-1">
+                <label for="amount" class="font-semibold">Summa (€)</label>
+                <input type="text" inputmode="decimal" id="amount" name="amount" value="{{ old('amount') }}"
+                       class="border border-gray-400 rounded px-3 py-2 w-32">
+                @error('amount')
+                    <p class="text-red-700 text-sm">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <button type="submit" class="mt-7 px-6 py-2 rounded bg-gray-900 text-white font-semibold">Lisa kulu</button>
+        </form>
     </section>
 @endsection
