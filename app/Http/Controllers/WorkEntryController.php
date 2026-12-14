@@ -12,7 +12,7 @@ class WorkEntryController extends Controller
     public function store(Request $request, Project $project)
     {
         $request->merge([
-            'hours' => str_replace(',', '.', $request->input('hours')),
+            'hours' => str_replace([' ', ','], ['', '.'], $request->input('hours')),
         ]);
 
         $validated = $request->validate($this->rules(), $this->messages());

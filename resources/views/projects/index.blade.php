@@ -53,7 +53,6 @@
                         <th class="px-4 py-3 w-1/5">Tellija</th>
                         <th class="px-4 py-3 w-1/4">Periood</th>
                         <th class="px-4 py-3 text-right">Eelarve</th>
-                        <th class="px-4 py-3 w-24"></th>
                     </tr>
                 </thead>
                 <tbody>

@@ -174,6 +174,7 @@
                         <th class="px-4 py-3">Kuupäev</th>
                         <th class="px-4 py-3">Kulurida</th>
                         <th class="px-4 py-3 text-right">Summa</th>
+                        <th class="px-4 py-3 w-32"></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -182,10 +183,23 @@
                             <td class="px-4 py-3">{{ $expense->date->format('d.m.Y') }}</td>
                             <td class="px-4 py-3">{{ $expense->description }}</td>
                             <td class="px-4 py-3 text-right">{{ number_format($expense->amount, 2, ',', ' ') }} €</td>
+                            <td class="px-4 py-3 text-right">
+                                <div class="flex justify-end items-center gap-3">
+                                    <a href="{{ route('expenses.edit', $expense) }}" class="underline text-sm">Muuda</a>
+
+                                    <form method="POST" action="{{ route('expenses.destroy', $expense) }}"
+                                        onsubmit="return confirm('Kas kustutada see kulurida?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                            class="text-red-700 hover:text-red-900 underline text-sm">Kustuta</button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="3" class="px-4 py-3 text-gray-600">Kulusid pole veel lisatud.</td>
+                            <td colspan="4" class="px-4 py-3 text-gray-600">Kulusid pole veel lisatud.</td>
                         </tr>
                     @endforelse
                 </tbody>

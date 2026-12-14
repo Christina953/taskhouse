@@ -28,3 +28,7 @@ Route::delete('/workers/{worker}', [WorkerController::class, 'destroy'])->name('
 Route::delete('/work-entries/{workEntry}', [WorkEntryController::class, 'destroy'])->name('work-entries.destroy');
 Route::get('/work-entries/{workEntry}/edit', [WorkEntryController::class, 'edit'])->name('work-entries.edit');
 Route::put('/work-entries/{workEntry}', [WorkEntryController::class, 'update'])->name('work-entries.update');
+
+Route::delete('/expenses/{expense}', [ExpenseController::class, 'destroy'])->name('expenses.destroy');
+Route::get('/expenses/{expense}/edit', [ExpenseController::class, 'edit'])->name('expenses.edit');
+Route::put('/expenses/{expense}', [ExpenseController::class, 'update'])->name('expenses.update');
