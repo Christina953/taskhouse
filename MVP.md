@@ -189,5 +189,20 @@ Planeerimise etapp:
 - **17.10.2026:** muutsin projekti ideed. Teen rakenduse üksikettevõtjast ehitajale, kes peab praegu eelarvet, tööaega ja kulusid Excelis. Põhjus: päris kasutaja ja päris probleem, saan temaga vesteldes teada tema vajadused ja küsida tagasisidet.
 - **29.10.2026:** vestluse põhjal ehitajaga selgusid peamised nõuded: alustada tegeliku töö ja kulude arvepidamisest, pakkumise koostamine tuleb hiljem; igal töömehel on oma tunnihind; eelarvet võrreldakse tegelike kuludega; esmatähtis on arvutivaade, kuna andmeid sisestatakse peamiselt arvutis.
 - **30.–31.10.2026:** täpsustasin rakenduse kasutamise loogikat ja koostasin MVP plaani. Avalehel on uue objekti lisamine ning käimasolevad ja lõpetatud objektid. Objektil on tellija nimi ning alguse ja lõpetamise kuupäev, et objektide ajalugu oleks lihtne vaadata. Töömeestel on oma leht tunnihindade haldamiseks ja objekti vaates on töömeeste kaupa kokkuvõte tasude arvestamiseks. Planeeritud tööde nimekiri on MVP-s valikuline ("kui aega jääb"). Käibemaksu eristamine ja kululiigid jäid MVP-st välja, et hoida rakendus ja sisestamine lihtsana.
-- **15.11.2026:** selgus vajadus töömeeste nn arhiveerimise järele. Lugu 14 lisatud backlogi, prioriteet pärast lugu 5. 
-Edaspidi lisan siia read, kui MVP plaan arenduse käigus muutub.
+- **15.11.2026:** selgus vajadus töömeeste nn arhiveerimise järele. Lugu 14 lisatud backlogi, prioriteet pärast lugu 5.
+
+Arenduse etapp:
+
+- **29.11.2026:** eraldasin objekti taasavamise Lugu 4 juurest eraldi looks (Lugu 15), et Lugu 4 saaks valmis.
+- **13.12.2026:** otsustasin planeeritud tööde nimekirja (lood 12–13) MVP-st välja jätta, et keskenduda tööde ja kulude täielikule haldusele ning eelarve jälgimisele. Arenduse käigus tekkinud ideed koondasin Jiras eraldi eeposesse "Edasiarendus" (lood 12–16, nuppude ikoonid, objekti vaate kujundus, Vite arenduskeskkonna viga).
+- **13.12.2026:** tegin tehtud töö muutmise nii, et salvestatud tunnihind jääb vaikimisi samaks; töömehe vahetamisel või eraldi linnukesega võetakse töömehe kehtiv tunnihind.
+- **20.12.2026:** Lisasin objekti vaates tööde ja kulude tabelitele kokku-read ning tõstsin nupu "Märgi lõpetatuks" muutmise lehelt objekti vaatesse, sest see on sage tegevus.
+- **20.12.2026:** testimise käigus selgus, et objekti nimetuse piirang 255 märki on põhjendamatult pikk, ja muutsin selle 40 märgile.
+
+## MVP tulemus (20.12.2026)
+
+**Valmis:** kõik 11 MVP kasutajalugu (26 SP) ja tehnilised ülesanded. Ehitaja saab hallata töömehi, objekte, tehtud töid ja kulusid ning näeb objekti vaates eelarve kokkuvõtet ja töömeeste kaupa kokkuvõtet.
+
+**Testimine:** 17 funktsionaalset testjuhtu (FR-1…FR-5) ja 5 mittefunktsionaalset nõuet (NFR-1…NFR-5) läbitud.
+
+**Ei jõudnud MVP-sse:** planeeritud tööde nimekiri (lood 12–13, "kui aega jääb"). Jätsin selle koos teiste edasiarenduse ideedega Jira eeposesse "Edasiarendus".
