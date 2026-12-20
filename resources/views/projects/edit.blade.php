@@ -9,19 +9,8 @@
         <h1 class="text-3xl font-bold">Muuda objekti</h1>
 
         <div class="flex flex-wrap gap-2">
-            @if ($project->status === 'active')
-                <form method="POST" action="{{ route('projects.finish', $project) }}"
-                    onsubmit="return confirm('Kas märkida objekt {{ $project->name }} lõpetatuks? Lõpetamise kuupäevaks salvestatakse tänane kuupäev.');">
-                    @csrf
-                    @method('PATCH')
-                    <button type="submit" class="px-4 py-2 rounded border border-gray-900 font-semibold hover:bg-gray-200">
-                        Märgi lõpetatuks
-                    </button>
-                </form>
-            @endif
-
             <form method="POST" action="{{ route('projects.destroy', $project) }}"
-                onsubmit="return confirm('Kas oled kindel, et soovid objekti {{ $project->name }} kustutada? Koos sellega kustuvad {{ $project->workEntries()->count() }} tööd ja {{ $project->expenses()->count() }} kulu. Kustutamist ei saa tagasi võtta.');">
+                onsubmit="return confirm('Kas oled kindel, et soovid objekti {{ addslashes($project->name) }} kustutada? Koos sellega kustuvad {{ $project->workEntries()->count() }} tööd ja {{ $project->expenses()->count() }} kulu. Kustutamist ei saa tagasi võtta.');">
                 @csrf
                 @method('DELETE')
                 <button type="submit"

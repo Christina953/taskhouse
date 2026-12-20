@@ -13,7 +13,7 @@
         <h2 class="text-xl font-bold">Käimasolevad objektid</h2>
 
         <div class="bg-white border border-gray-300 rounded overflow-x-auto">
-            <table class="w-full table-fixed min-w-[640px]">
+            <table class="w-full table-fixed min-w-160">
                 <thead class="bg-gray-200 text-left">
                     <tr>
                         <th class="px-4 py-3 w-1/4">Objekt</th>
@@ -46,7 +46,7 @@
         <h2 class="text-xl font-bold">Lõpetatud objektid</h2>
 
         <div class="bg-white border border-gray-300 rounded overflow-x-auto">
-            <table class="w-full table-fixed min-w-[640px]">
+            <table class="w-full table-fixed min-w-160">
                 <thead class="bg-gray-200 text-left">
                     <tr>
                         <th class="px-4 py-3 w-1/4">Objekt</th>

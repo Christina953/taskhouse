@@ -81,13 +81,13 @@ class ProjectController extends Controller
     public function finish(Project $project)
     {
         if ($project->start_date && $project->start_date->isFuture()) {
-            return redirect()->route('projects.edit', $project)
+            return redirect()->route('projects.show', $project)
                 ->with('error', 'Objekti ei saa lõpetada enne selle alguse kuupäeva (' . $project->start_date->format('d.m.Y') . ').');
         }
 
         $project->update(['status' => 'finished', 'end_date' => now()]);
 
-        return redirect()->route('projects.index')->with('success', 'Objekt lõpetatud.');
+        return redirect()->route('projects.show', $project)->with('success', 'Objekt lõpetatud.');
     }
 
     public function destroy(Project $project)

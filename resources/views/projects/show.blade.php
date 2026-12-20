@@ -17,8 +17,20 @@
                 <p class="text-gray-600">{{ $project->description }}</p>
             @endif
         </div>
-        <a href="{{ route('projects.edit', $project) }}"
-            class="px-4 py-2 rounded border border-gray-900 font-semibold hover:bg-gray-200">Muuda objekti andmeid</a>
+        <div class="flex items-center gap-3">
+            @if ($project->status === 'active')
+                <form method="POST" action="{{ route('projects.finish', $project) }}"
+                    onsubmit="return confirm('Kas märkida objekt {{ $project->name }} lõpetatuks? Lõpetamise kuupäevaks salvestatakse tänane kuupäev.');">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="px-4 py-2 rounded border border-gray-900 font-semibold hover:bg-gray-200">
+                        Märgi lõpetatuks
+                    </button>
+                </form>
+            @endif
+            <a href="{{ route('projects.edit', $project) }}"
+                class="px-4 py-2 rounded border border-gray-900 font-semibold hover:bg-gray-200">Muuda objekti andmeid</a>
+        </div>
     </div>
 
     @php $percent = $project->usedPercent(); @endphp
