@@ -63,4 +63,16 @@ class Project extends Model
 
         return $this->totalCost() / $this->budget * 100;
     }
+
+    public function workerSummary()
+{
+    return $this->workEntries
+        ->groupBy('worker_id')
+        ->map(fn ($entries) => [
+            'worker' => $entries->first()->worker,
+            'hours' => $entries->sum('hours'),
+            'cost' => $entries->sum(fn ($e) => $e->cost()),
+        ])
+        ->sortBy(fn ($row) => $row['worker']->name);
+}
 }

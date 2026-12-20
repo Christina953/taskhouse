@@ -113,6 +113,15 @@
                         </tr>
                     @endforelse
                 </tbody>
+                <tfoot>
+                    <tr class="border-t-2 border-gray-400 font-semibold">
+                        <td colspan="3" class="px-4 py-3">Kokku</td>
+                        <td class="px-4 py-3 text-right">
+                            {{ number_format($project->workEntries->sum('hours'), 2, ',', ' ') }}</td>
+                        <td class="px-4 py-3 text-right">{{ number_format($project->laborCost(), 2, ',', ' ') }} €</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
         <form method="POST" action="{{ route('work-entries.store', $project) }}"
@@ -163,6 +172,32 @@
         </form>
     </section>
 
+    @if ($project->workEntries->isNotEmpty())
+        <section class="mt-8 mb-8">
+            <h2 class="text-xl font-bold mb-3">Töömehed sellel objektil</h2>
+            <div class="bg-white border border-gray-300 rounded overflow-x-auto">
+                <table class="w-full table-fixed">
+                    <thead class="bg-gray-200">
+                        <tr>
+                            <th class="px-4 py-3 text-left">Töömees</th>
+                            <th class="px-4 py-3 text-right w-32">Tunnid</th>
+                            <th class="px-4 py-3 text-right w-40">Maksumus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($project->workerSummary() as $row)
+                            <tr class="border-t border-gray-200">
+                                <td class="px-4 py-3">{{ $row['worker']->name }}</td>
+                                <td class="px-4 py-3 text-right">{{ number_format($row['hours'], 2, ',', ' ') }}</td>
+                                <td class="px-4 py-3 text-right">{{ number_format($row['cost'], 2, ',', ' ') }} €</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    @endif
+
     {{-- Kulud --}}
     <section class="flex flex-col gap-3 mt-8">
         <h2 class="text-xl font-bold">Muud kulud (materjalid ja teenused)</h2>
@@ -203,6 +238,14 @@
                         </tr>
                     @endforelse
                 </tbody>
+                <tfoot>
+                    <tr class="border-t-2 border-gray-400 font-semibold">
+                        <td colspan="2" class="px-4 py-3">Kokku</td>
+                        <td class="px-4 py-3 text-right">{{ number_format($project->expensesTotal(), 2, ',', ' ') }} €
+                        </td>
+                        <td></td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
         <form method="POST" action="{{ route('expenses.store', $project) }}"
