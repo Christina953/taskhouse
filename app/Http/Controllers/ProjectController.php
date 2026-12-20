@@ -100,8 +100,8 @@ class ProjectController extends Controller
     private function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'client_name' => 'required|string|max:255',
+            'name' => 'required|string|max:45',
+            'client_name' => 'required|string|max:45',
             'description' => 'nullable|string',
             'budget' => 'required|numeric|min:0|max:99999999.99',
             'start_date' => 'nullable|date',
@@ -112,9 +112,9 @@ class ProjectController extends Controller
     {
         return [
             'name.required' => 'Sisesta objekti nimetus.',
-            'name.max' => 'Nimetus on liiga pikk.',
+            'name.max' => 'Nimetus on liiga pikk (lubatud kuni 45 tähemärki).',
             'client_name.required' => 'Sisesta tellija nimi.',
-            'client_name.max' => 'Tellija nimi on liiga pikk.',
+            'client_name.max' => 'Tellija nimi on liiga pikk (lubatud kuni 45 tähemärki).',
             'budget.required' => 'Sisesta kogu maksumus.',
             'budget.numeric' => 'Maksumus peab olema number, nt 12000 või 12 000,50.',
             'budget.min' => 'Maksumus ei saa olla negatiivne.',

@@ -74,7 +74,7 @@
         <h2 class="text-xl font-bold">Tehtud tööd</h2>
 
         <div class="bg-white border border-gray-300 rounded overflow-x-auto">
-            <table class="w-full min-w-[640px]">
+            <table class="w-full min-w-160">
                 <thead class="bg-gray-200 text-left">
                     <tr>
                         <th class="px-4 py-3">Kuupäev</th>
@@ -203,7 +203,7 @@
         <h2 class="text-xl font-bold">Muud kulud (materjalid ja teenused)</h2>
 
         <div class="bg-white border border-gray-300 rounded overflow-x-auto">
-            <table class="w-full min-w-[480px]">
+            <table class="w-full min-w-120">
                 <thead class="bg-gray-200 text-left">
                     <tr>
                         <th class="px-4 py-3">Kuupäev</th>
